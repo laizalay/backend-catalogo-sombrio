@@ -45,6 +45,78 @@ A arquitetura segue uma separação simples de responsabilidades: o `server.js` 
 - **CORS** para permitir que o aplicativo, que roda em outro endereço, acesse a API
 - **dotenv** para manter credenciais fora do código
 
+---
+
+## Como rodar o projeto
+
+### 1. Pré-requisitos
+
+- Node.js instalado
+- MongoDB rodando localmente ou uma conta gratuita no MongoDB Atlas
+
+### 2. Clonar e instalar
+
+```bash
+git clone https://github.com/laizalay/catalogo-sombrio-api.git
+cd catalogo-sombrio-api
+npm install
+```
+
+### 3. Configurar as variáveis de ambiente
+
+Crie um arquivo `.env` na raiz do projeto, seguindo o modelo do `.env.example`:
+
+```
+MONGODB_URI=mongodb://127.0.0.1:27017/catalogo-sombrio
+PORT=3000
+```
+
+Se estiver usando o MongoDB Atlas, substitua o valor de `MONGODB_URI` pela string de conexão fornecida pelo site.
+
+### 4. Iniciar o servidor
+
+```bash
+npm start
+```
+
+O servidor sobe em `http://localhost:3000`. Para confirmar que está no ar, abra esse endereço no navegador: deve aparecer uma mensagem em JSON.
+
+---
+
+## Rotas disponíveis
+
+| Método | Rota | Descrição | Resposta |
+|---|---|---|---|
+| GET | `/` | Verifica se a API está no ar | 200 |
+| GET | `/api/fichas` | Lista todas as fichas | 200 |
+| GET | `/api/fichas/:id` | Busca uma ficha específica | 200 ou 404 |
+| POST | `/api/fichas` | Cria uma ficha | 201 ou 400 |
+| PUT | `/api/fichas/:id` | Atualiza uma ficha | 200, 400 ou 404 |
+| DELETE | `/api/fichas/:id` | Exclui uma ficha | 200 ou 404 |
+
+### Formato da entidade Ficha
+
+```json
+{
+  "nome": "Thorin",
+  "classe": "Bárbaro",
+  "raca": "Anão",
+  "nivel": 5
+}
+```
+
+Todos os campos são obrigatórios. O campo `nivel` aceita números inteiros de 1 a 20. Os campos `createdAt` e `updatedAt` são gerados automaticamente pelo Mongoose.
+
+### Exemplo de requisição
+
+```bash
+curl -X POST http://localhost:3000/api/fichas \
+  -H "Content-Type: application/json" \
+  -d '{"nome":"Thorin","classe":"Bárbaro","raca":"Anão","nivel":5}'
+```
+
+---
+
 ## Estrutura do projeto
 
 ```
@@ -66,4 +138,4 @@ O arquivo `.env` está listado no `.gitignore` por conter a string de conexão d
 ## Autoria
 
 Desenvolvido por Laiza Maria, 2026.
-Atividade da UC de Coding:Mobile - Prof. Geraldo
+Atividade da UC Coding: Mobile.
