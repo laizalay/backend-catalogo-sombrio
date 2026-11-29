@@ -66,4 +66,4 @@ O arquivo `.env` está listado no `.gitignore` por conter a string de conexão d
 ## Autoria
 
 Desenvolvido por Laiza Maria, 2026.
-Trabalho da disciplina de desenvolvimento de aplicativos.
+Atividade da UC de Coding:Mobile - Prof. Geraldo
