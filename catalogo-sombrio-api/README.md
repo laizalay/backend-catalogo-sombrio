@@ -33,11 +33,9 @@ npm install
 Crie um arquivo chamado `.env` na raiz do projeto, copiando o modelo do `.env.example`:
 
 ```
-MONGODB_URI=mongodb://127.0.0.1:27017/catalogo-sombrio
+MONGODB_URI=mongodb+srv://laizamaria835_db_user:<db_password>@fullstack.zb8kblf.mongodb.net/
 PORT=3000
 ```
-
-Se estiver usando o MongoDB Atlas, substitua o valor de `MONGODB_URI` pela string de conexão fornecida pelo site.
 
 ### 4. Iniciar o servidor
 
